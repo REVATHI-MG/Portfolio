@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revathi M | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge-top">Available for Projects</span>
+            <h1>Hi, I'm <span>Revathi M</span></h1>
+            <p>B.Tech AI & Machine Learning student. I bridge the gap between complex data and intuitive user experiences.</p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="openModal('contact')">Get in Touch</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.postimg.cc/d3v6kKzP/profile.png" alt="Revathi M">
+        </div>
+    </section>
+
+    <section class="sections">
+        <div class="card" onclick="openModal('about')">
+            <div class="card-icon">👤</div>
+            <h3>About</h3>
+            <p>My journey and goals</p>
+        </div>
+        <div class="card" onclick="openModal('education')">
+            <div class="card-icon">🎓</div>
+            <h3>Education</h3>
+            <p>Academic background</p>
+        </div>
+        <div class="card" onclick="openModal('skills')">
+            <div class="card-icon">💻</div>
+            <h3>Skills</h3>
+            <p>Tech stack & tools</p>
+        </div>
+        <div class="card" onclick="openModal('interest')">
+            <div class="card-icon">✨</div>
+            <h3>Interests</h3>
+            <p>What drives me</p>
+        </div>
+    </section>
+
+    <div id="modal" class="modal" onclick="if(event.target == this) closeModal()">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            about: `
+                <div class="modal-header">
+                    <h2>About Me</h2>
+                    <p>I am a 2nd-year B.Tech student at Bannari Amman Institute of Technology. I specialize in Artificial Intelligence and Machine Learning, focusing on creating systems that are both powerful and user-friendly.</p>
+                </div>`,
+            
+            education: `
+                <h2>Education</h2>
+                <div class="detail-card">
+                    <h4>B.Tech – AI & ML</h4>
+                    <p>Bannari Amman Institute of Technology</p>
+                    <span class="stat">CGPA: 7.30</span>
+                </div>
+                <div class="detail-card">
+                    <h4>12th Standard</h4>
+                    <p>GHSS (2023–2024)</p>
+                    <span class="stat">Percentage: 86.3%</span>
+                </div>`,
+
+            skills: `
+                <h2>Technical Skills</h2>
+                <div class="skill-group">
+                    <span>Python</span><span>C / Java</span>
+                    <span>DBMS</span><span>HTML5 / CSS3</span>
+                    <span>UI/UX (Figma)</span><span>Machine Learning</span>
+                </div>`,
+
+            interest: `
+                <h2>Area of Interest</h2>
+                <div class="detail-card">
+                    <p>• Predictive Modeling</p>
+                    <p>• Database Architecture</p>
+                    <p>• Modern Web Interfaces</p>
+                </div>`,
+
+            contact: `
+                <h2>Let's Connect</h2>
+                <div class="contact-info">
+                    <p>📧 revathimg06@gmail.com</p>
+                    <p>📞 6374190846</p>
+                    <p>📍 Perambalur, Tamil Nadu</p>
+                </div>
+                <div class="social-links">
+                    <a href="#">LinkedIn</a>
+                    <a href="#">LeetCode</a>
+                </div>`
+        };
+
+        function openModal(section) {
+            document.getElementById('modal-body').innerHTML = content[section];
+            document.getElementById('modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Stop scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Resume scrolling
+        }
+    </script>
+</body>
+</html>
